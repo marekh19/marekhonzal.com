@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import { Resvg } from '@resvg/resvg-js'
 
+import { profile } from '@/config/profile'
 import { OG_IMAGE } from '@/config/seo'
 
 // Build-time OG rendering. Thumbnails are Excalidraw SVGs baked with CSS
@@ -128,7 +129,7 @@ const paper = `
   <rect width="${W}" height="${H}" fill="url(#glow)"/>`
 
 // The shared hand-drawn wordmark, bottom-left.
-const wordmark = `<text x="${PAD}" y="${H - 44}" font-family="Excalifont" font-size="32" fill="${color('color-base-content')}">Marek Honzal <tspan fill="${color('color-primary')}">· marekhonzal.com</tspan></text>`
+const wordmark = `<text x="${PAD}" y="${H - 44}" font-family="Excalifont" font-size="32" fill="${color('color-base-content')}">${profile.name} <tspan fill="${color('color-primary')}">· marekhonzal.com</tspan></text>`
 
 type Box = { x: number; y: number; w: number; h: number }
 

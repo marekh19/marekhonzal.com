@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 
 import ProjectGrid from '@/components/Content/ProjectGrid.astro'
+import { profile } from '@/config/profile'
 import { defaultSeo } from '@/config/seo'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { cn } from '@/lib/utils/cn'
@@ -10,8 +11,7 @@ import { getProjectsByFeatured } from '@/lib/utils/projects'
 
 const meta = {
   title: 'Projects',
-  description:
-    'A collection of personal projects by Marek Honzal - small experiments, tools, and ideas I’ve built to learn, explore, and have a bit of fun with code.',
+  description: `A collection of personal projects by ${profile.name} - small experiments, tools, and ideas I’ve built to learn, explore, and have a bit of fun with code.`,
 } as const
 
 const projects = await getCollection('projects', shouldIncludeItem)

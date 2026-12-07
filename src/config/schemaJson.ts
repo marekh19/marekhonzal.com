@@ -1,3 +1,4 @@
+import { profile } from '@/config/profile'
 import { defaultSeo } from '@/config/seo'
 import { socials } from '@/config/socials'
 import type { Post } from '@/lib/types'
@@ -35,8 +36,9 @@ export const createPersonSchema = (siteUrl: URL) =>
     ...CONTEXT,
     '@type': 'Person',
     '@id': createId(IDS.me, siteUrl),
-    name: 'Marek Honzal',
+    name: profile.name,
     jobTitle: defaultSeo.jobTitle,
+    description: defaultSeo.personDescription,
     url: siteUrl,
     sameAs: SAME_AS,
   }) as const
