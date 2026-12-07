@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 
 import { TagsNavigation } from '@/components/Blog/TagsNavigation'
 import ArticleGrid from '@/components/Content/ArticleGrid.astro'
+import { profile } from '@/config/profile'
 import { defaultSeo } from '@/config/seo'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { cn } from '@/lib/utils/cn'
@@ -15,8 +16,7 @@ import {
 
 const meta = {
   title: 'Blog',
-  description:
-    'Frontend architecture, state, and engineering insights by Marek Honzal - plus thoughts on dev life, growth, and side projects.',
+  description: `Frontend architecture, state, and engineering insights by ${profile.name} - plus thoughts on dev life, growth, and side projects.`,
 } as const
 
 const blogPosts = await getCollection('blog', shouldIncludeItem)

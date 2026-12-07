@@ -1,4 +1,5 @@
 ---
+import { profile } from '@/config/profile'
 import { cn } from '@/lib/utils/cn'
 
 import KbClub from './Footer/512kbClub.astro'
@@ -21,7 +22,7 @@ import ThemeSwitcher from './Footer/ThemeSwitcher.astro'
     >
       <div class={cn('flex flex-col gap-y-12', 'md:gap-y-20')}>
         <div class="space-y-3">
-          <p class="text-lg leading-none">Marek Honzal</p>
+          <p class="text-lg leading-none">{profile.name}</p>
           <p class="text-base-content/75 max-w-60 text-sm">
             Turning ideas into well-crafted code, one commit at a time.
           </p>

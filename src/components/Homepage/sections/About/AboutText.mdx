@@ -1,4 +1,5 @@
 import Link from '@/components/ui/Link.astro'
+import { profile } from '@/config/profile'
 
 I believe the web should be not only **usable**, but **maintainable** - for the teams who
 build it.
@@ -11,9 +12,10 @@ taking a hard turn into software development. That pivot led me through an inten
 bootcamp and into building everything from **greenfield MVPs** to **design systems** and
 **internal platforms** used by global teams.
 
-Today, I work as a **Senior Engineer at {<Link href="https://apify.com/" hasIcon={false}>
-Apify</Link>}**, based in Prague, Czechia, **fully focused on hands-on engineering**.
-Before that, I spent several years at
+Today, I work as a **{profile.role} at
+{<Link href={profile.employer.url} hasIcon={false}>{profile.employer.name}</Link>}**,
+based in {profile.location.city}, {profile.location.country}, **fully focused on hands-on
+engineering**. Before that, I spent several years at
 {<Link href="https://applifting.io/" hasIcon={false}> Applifting</Link>}, where I balanced
 engineering with supporting the leadership of a 20+ person frontend team - mentoring
 developers and shaping tooling and practices.

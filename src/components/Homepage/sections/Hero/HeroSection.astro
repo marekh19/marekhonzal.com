@@ -1,6 +1,7 @@
 ---
 import ButtonArrow from '@/components/ui/ButtonArrow.astro'
 import Link from '@/components/ui/Link.astro'
+import { profile } from '@/config/profile'
 import { ROUTES } from '@/config/routes'
 import { cn } from '@/lib/utils/cn'
 
@@ -24,7 +25,7 @@ const sectionId = 'hero'
         '@2xl:text-6xl',
       )}
     >
-      Marek Honzal
+      {profile.name}
     </h1>
     <h2
       class={cn(
@@ -49,10 +50,10 @@ const sectionId = 'hero'
     </p>
     <p class={cn('text-base-content/75 leading-loose', '@lg:text-base', '@2xl:text-lg')}>
       At{' '}
-      <Link hasIcon={false} href="https://apify.com/">
-        Apify
+      <Link hasIcon={false} href={profile.employer.url}>
+        {profile.employer.name}
       </Link>
-      , I'm a Senior Engineer shaping the public web toward world-class.
+      , I'm a {profile.role} shaping the public web toward world-class.
     </p>
     <div
       class={cn(

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 
 import marekImg from '@/assets/images/marek-2026.png'
+import { profile } from '@/config/profile'
 import { cn } from '@/lib/utils/cn'
 
 import AboutText from './AboutText.mdx'
@@ -38,7 +39,7 @@ const sectionId = 'about'
     </div>
     <Image
       src={marekImg}
-      alt="Marek Honzal"
+      alt={profile.name}
       width={224}
       densities={[2, 3]}
       class="mask mask-squircle size-56"

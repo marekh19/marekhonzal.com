@@ -1,4 +1,6 @@
 ---
+import { profile } from '@/config/profile'
+
 const siteFoundedAtYear = new Date('2025-07-21').getFullYear()
 const currentYear = new Date().getFullYear()
 const shouldShowRange = siteFoundedAtYear !== currentYear
@@ -9,5 +11,5 @@ const copyrightYear = shouldShowRange
 ---
 
 <p class="text-base-content/60 text-xs">
-  &copy; {copyrightYear} Marek Honzal. All Rights Reserved.
+  &copy; {copyrightYear} {profile.name}. All Rights Reserved.
 </p>

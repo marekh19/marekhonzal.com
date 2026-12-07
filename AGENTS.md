@@ -26,6 +26,31 @@ keep that one bump, and raise it to minor when you add a `feat`. Dependabot depe
 updates are the only changes without a bump. The `app:version` meta tag publishes the
 version, so it shows which build is deployed.
 
+## Personal facts
+
+`src/config/profile.ts` holds the facts about Marek: name, first name, role, employer,
+and location. Change a fact there, and do not write it as a literal in a component, page,
+or config.
+
+Some text rephrases these facts or states facts that `profile.ts` does not hold. When the
+role, employer, location, or focus changes, review these files by hand:
+
+- `src/components/Homepage/sections/Hero/HeroSection.astro`: tagline and intro sentences.
+- `src/components/Homepage/sections/About/AboutText.mdx`: career history, the previous
+  employer (Applifting), and the focus areas.
+- `src/config/seo.ts`: `jobTitle`, `personDescription`, `metaDescription`, and the OG
+  fallback description.
+- `src/lib/utils/og-image.ts`: `GENERIC_TAGLINE`, the tagline on the fallback OG image.
+- Page descriptions in `src/pages/blog.astro`, `src/pages/projects.astro`, and
+  `src/pages/blog/tags/[tag].astro`.
+- `src/components/Layout/Footer.astro`: the tagline under the name.
+- `public/favicon/site.webmanifest`: the name and shortcut descriptions. It is a static
+  file, so it cannot import `profile.ts`.
+- `LICENSE` and `CONTENT-LICENSE`: the copyright holder's name.
+
+Do not update blog posts or project pages. They describe Marek at the time they were
+written.
+
 ## Performance
 
 Every page scores 100 on mobile PageSpeed Insights. Lighthouse loads the whole HTML
