@@ -7,7 +7,7 @@ import { mdxComponents } from '@/components/MDX/MDXComponents'
 import ArticleMeta from '@/components/Meta/ArticleMeta.astro'
 import StructuredData from '@/components/Meta/SchemaOrg/Base.astro'
 import { ROUTES } from '@/config/routes'
-import { createBreadcrumbSchema } from '@/config/schemaJson'
+import { createBreadcrumbSchema, createProjectSchema } from '@/config/schemaJson'
 import ReadingLayout from '@/layouts/ReadingLayout.astro'
 import { shouldIncludeItem } from '@/lib/utils/content'
 import { ensureAstroSite } from '@/lib/utils/guards'
@@ -28,6 +28,7 @@ const { data } = project
 const { readingTime } = remarkPluginFrontmatter
 
 const siteUrl = ensureAstroSite(Astro.site)
+const structuredData = createProjectSchema(siteUrl, project, readingTime.words)
 const breadcrumbData = createBreadcrumbSchema(siteUrl, [
   { name: 'Home', path: ROUTES.home },
   { name: 'Projects', path: ROUTES.projects._ },
@@ -42,6 +43,7 @@ const breadcrumbData = createBreadcrumbSchema(siteUrl, [
   ogType="article"
 >
   <Fragment slot="head">
+    <StructuredData schema={structuredData} />
     <StructuredData schema={breadcrumbData} />
     <ArticleMeta
       publishedTime={data.createdAt}
