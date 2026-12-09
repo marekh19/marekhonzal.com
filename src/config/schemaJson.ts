@@ -1,7 +1,7 @@
 import { profile } from '@/config/profile'
 import { defaultSeo } from '@/config/seo'
 import { socials } from '@/config/socials'
-import type { Post } from '@/lib/types'
+import type { Post, Project } from '@/lib/types'
 
 import { ROUTES } from './routes'
 
@@ -60,28 +60,60 @@ export const createBreadcrumbSchema = (siteUrl: URL, crumbs: readonly Crumb[]) =
     })),
   }) as const
 
-export const createBlogPostSchema = (siteUrl: URL, post: Post, wordCount: number) =>
+type ArticleInput = {
+  type: 'BlogPosting' | 'Article'
+  id: string
+  path: string
+  data: { title: string; description: string; createdAt: Date; updatedAt?: Date }
+  keywords?: readonly string[]
+  wordCount: number
+}
+
+const createArticleSchema = (
+  siteUrl: URL,
+  { type, id, path, data, keywords, wordCount }: ArticleInput,
+) =>
   ({
     ...CONTEXT,
-    '@type': 'BlogPosting',
-    '@id': new URL(`${ROUTES.blog.post(post.id)}#article`, siteUrl),
-    url: new URL(ROUTES.blog.post(post.id), siteUrl),
+    '@type': type,
+    '@id': new URL(`${path}#article`, siteUrl),
+    url: new URL(path, siteUrl),
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': new URL(ROUTES.blog.post(post.id), siteUrl),
+      '@id': new URL(path, siteUrl),
     },
 
-    headline: post.data.title,
-    description: post.data.description,
-    image: [new URL(`/og/${post.id}.png`, siteUrl)],
+    headline: data.title,
+    description: data.description,
+    image: [new URL(`/og/${id}.png`, siteUrl)],
 
     author: { '@id': createId(IDS.me, siteUrl) },
     publisher: { '@id': createId(IDS.me, siteUrl) },
 
-    datePublished: post.data.createdAt.toISOString(),
-    ...(post.data.updatedAt && { dateModified: post.data.updatedAt.toISOString() }),
+    datePublished: data.createdAt.toISOString(),
+    ...(data.updatedAt && { dateModified: data.updatedAt.toISOString() }),
 
     inLanguage: 'en',
-    keywords: post.data.tags,
+    keywords,
     wordCount,
   }) as const
+
+export const createBlogPostSchema = (siteUrl: URL, post: Post, wordCount: number) =>
+  createArticleSchema(siteUrl, {
+    type: 'BlogPosting',
+    id: post.id,
+    path: ROUTES.blog.post(post.id),
+    data: post.data,
+    keywords: post.data.tags,
+    wordCount,
+  })
+
+export const createProjectSchema = (siteUrl: URL, project: Project, wordCount: number) =>
+  createArticleSchema(siteUrl, {
+    type: 'Article',
+    id: project.id,
+    path: ROUTES.projects.detail(project.id),
+    data: project.data,
+    keywords: project.data.technologies,
+    wordCount,
+  })
