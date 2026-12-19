@@ -1,46 +1,9 @@
 ---
-type Props = {
-  type: 'sans' | 'serif'
-}
-
-const { type } = Astro.props
-
-const sansFonts = [
-  '/fonts/open-sans-v43-latin-regular.woff2',
-  '/fonts/open-sans-v43-latin-600.woff2',
-  '/fonts/open-sans-v43-latin-700.woff2',
-] as const
-
-const serifFonts = [
-  '/fonts/lora-v36-latin-regular.woff2',
-  '/fonts/lora-v36-latin-500.woff2',
-] as const
+// Excalifont is preloaded only where it renders above the fold, so it is not
+// part of this list.
+const fonts = ['/fonts/atkinson-hyperlegible-next-v7-latin-wght.woff2'] as const
 ---
 
-{type === 'sans' && (
-  <>
-    {sansFonts.map((font) => (
-      <link
-        rel="preload"
-        href={font}
-        as="font"
-        type="font/woff2"
-        crossorigin="anonymous"
-      />
-    ))}
-  </>
-)}
-
-{type === 'serif' && (
-  <>
-    {serifFonts.map((font) => (
-      <link
-        rel="preload"
-        href={font}
-        as="font"
-        type="font/woff2"
-        crossorigin="anonymous"
-      />
-    ))}
-  </>
-)}
+{fonts.map((font) => (
+  <link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous" />
+))}

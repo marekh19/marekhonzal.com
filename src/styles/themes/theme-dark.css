@@ -1,48 +1,41 @@
+/* Values from the design principles doc (Colour tokens), with the doc's hex in
+   each comment. oklch, because og-image.ts parses these tokens as oklch and
+   thumbnails derive relative colors from them. The page sits on base-200,
+   panels on base-100, and borders use base-300. */
 @plugin "daisyui/theme" {
   name: 'custom-dark';
   default: false;
   prefersdark: true;
   color-scheme: 'dark';
 
-  /* Dark neutrals: ~3L steps, subtle tint at h=305, very low C */
-  --color-base-100: oklch(0.22 0.015 305);
-  --color-base-200: oklch(0.19 0.015 305);
-  --color-base-300: oklch(0.16 0.015 305);
-  /* Body text: high contrast, almost achromatic to reduce eye strain */
-  --color-base-content: oklch(0.96 0.004 305);
+  --color-base-100: oklch(0.2183 0.0201 303.02); /* #1c1822 */
+  --color-base-200: oklch(0.1986 0.0164 302.04); /* #17141c */
+  --color-base-300: oklch(0.2919 0.0243 302.46); /* #2e2936 */
+  --color-base-content: oklch(0.9622 0.0086 308.36); /* #f4f1f7 */
 
-  /* Brand primary: vivid but readable on dark; black on-color (L≈0.12) */
-  --color-primary: oklch(0.79 0.12 305);
-  --color-primary-content: oklch(0.12 0.006 305);
+  --color-primary: oklch(0.7863 0.1139 303.89); /* #c9a7f5 */
+  --color-primary-content: oklch(0.1986 0.0164 302.04); /* #17141c */
 
-  /* Secondary: teal/cyan split-complementary color */
-  --color-secondary: oklch(0.7 0.12 195);
-  --color-secondary-content: oklch(0.12 0.006 195);
+  /* Secondary and accent are reserved for illustrations. */
+  --color-secondary: oklch(0.8496 0.1049 159.15); /* #8fe3b5 */
+  --color-secondary-content: oklch(0.1986 0.0164 302.04); /* #17141c */
+  --color-accent: oklch(0.8743 0.1284 90.33); /* #f6d26b */
+  --color-accent-content: oklch(0.1986 0.0164 302.04); /* #17141c */
 
-  /* Accent: keep playful but reduce chroma for UI balance. */
-  --color-accent: oklch(0.8 0.12 92);
-  --color-accent-content: oklch(0.12 0.006 92);
+  --color-neutral: oklch(0.2737 0.0285 302.84); /* #2a2433 */
+  --color-neutral-content: oklch(0.9622 0.0086 308.36); /* #f4f1f7 */
 
-  /* Neutrals: slightly lighter than base stack */
-  --color-neutral: oklch(0.35 0.015 305);
-  --color-neutral-content: oklch(0.92 0.004 305);
+  --color-info: oklch(0.8017 0.0859 243.82); /* #8ec5f2 */
+  --color-info-content: oklch(0.1986 0.0164 302.04); /* #17141c */
+  --color-success: oklch(0.8496 0.1049 159.15); /* #8fe3b5 */
+  --color-success-content: oklch(0.1986 0.0164 302.04); /* #17141c */
+  --color-warning: oklch(0.8743 0.1284 90.33); /* #f6d26b */
+  --color-warning-content: oklch(0.1986 0.0164 302.04); /* #17141c */
+  --color-error: oklch(0.7449 0.1269 25.83); /* #f28b82 */
+  --color-error-content: oklch(0.1986 0.0164 302.04); /* #17141c */
 
-  /* Semantics with robust on-colors (ΔL ≥ 0.6) */
-  --color-info: oklch(0.74 0.16 233);
-  --color-info-content: oklch(0.12 0.006 233);
-
-  --color-success: oklch(0.72 0.16 152);
-  --color-success-content: oklch(0.12 0.006 152);
-
-  --color-warning: oklch(0.78 0.16 85);
-  --color-warning-content: oklch(0.12 0.006 85);
-
-  --color-error: oklch(0.68 0.18 25);
-  --color-error-content: oklch(0.12 0.006 25);
-
-  /* Radii / sizes */
-  --radius-selector: 1rem;
-  --radius-field: 1rem;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.75rem;
   --radius-box: 1rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;

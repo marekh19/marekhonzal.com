@@ -1,62 +1,27 @@
-/* open-sans-regular - latin */
+/* atkinson-hyperlegible-next v7 - latin, variable weight 200-800 (Google Fonts, OFL) */
 @font-face {
   font-display: swap;
-  font-family: 'Open Sans';
+  font-family: 'Atkinson Hyperlegible Next';
   font-style: normal;
-  font-weight: 400;
-  src: url('/fonts/open-sans-v43-latin-regular.woff2') format('woff2');
+  font-weight: 200 800;
+  src: url('/fonts/atkinson-hyperlegible-next-v7-latin-wght.woff2') format('woff2');
 }
 
-/* open-sans-italic - latin */
+/* Not preloaded: the browser fetches it only on pages that set italic text. */
 @font-face {
   font-display: swap;
-  font-family: 'Open Sans';
+  font-family: 'Atkinson Hyperlegible Next';
   font-style: italic;
-  font-weight: 400;
-  src: url('/fonts/open-sans-v43-latin-italic.woff2') format('woff2');
+  font-weight: 200 800;
+  src: url('/fonts/atkinson-hyperlegible-next-v7-latin-wght-italic.woff2') format('woff2');
 }
 
-/* open-sans-600 - latin */
-@font-face {
-  font-display: swap;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 600;
-  src: url('/fonts/open-sans-v43-latin-600.woff2') format('woff2');
-}
-
-/* open-sans-700 - latin */
-@font-face {
-  font-display: swap;
-  font-family: 'Open Sans';
-  font-style: normal;
-  font-weight: 700;
-  src: url('/fonts/open-sans-v43-latin-700.woff2') format('woff2');
-}
-
-/* lora-regular - latin */
-@font-face {
-  font-display: swap;
-  font-family: 'Lora';
-  font-style: normal;
-  font-weight: 400;
-  src: url('/fonts/lora-v36-latin-regular.woff2') format('woff2');
-}
-
-/* lora-500 - latin */
-@font-face {
-  font-display: swap;
-  font-family: 'Lora';
-  font-style: normal;
-  font-weight: 500;
-  src: url('/fonts/lora-v36-latin-500.woff2') format('woff2');
-}
-
-/* excalifont - excalidraw diagrams & thumbnails (self-hosted, not preloaded) */
+/* excalifont - handwritten voice and Excalidraw sketches. Latin subset plus
+   U+2190-2193, because sketches use arrows (mfe-decision.svg). */
 @font-face {
   font-display: swap;
   font-family: 'Excalifont';
   font-style: normal;
   font-weight: 400;
-  src: url('/fonts/excalifont-regular-latin-extended.woff2') format('woff2');
+  src: url('/fonts/excalifont-regular-latin.woff2') format('woff2');
 }
