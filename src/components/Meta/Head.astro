@@ -35,7 +35,7 @@ const { title, description, ogImagePath, ogType = 'website' } = Astro.props
 {ENV.IS_PRODUCTION && <Rss />}
 {!ENV.IS_LOCAL && <Analytics />}
 {ENV.IS_PRODUCTION && <Sitemap />}
-<PreloadFonts type="sans" />
+<PreloadFonts />
 <OpenGraph
   title={title}
   description={description}

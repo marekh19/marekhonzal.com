@@ -1,48 +1,40 @@
+/* Values from the design principles doc (Colour tokens), as oklch with the
+   doc's hex in each comment (see theme-dark.css). Primary is a deeper violet
+   than in dark, because lavender text on white fails contrast. */
 @plugin "daisyui/theme" {
   name: 'custom-light';
   default: true;
   prefersdark: false;
   color-scheme: 'light';
 
-  /* Light neutrals (page is softer than pure white) */
-  --color-base-100: oklch(0.92 0.008 305);
-  --color-base-200: oklch(0.95 0.008 305);
-  --color-base-300: oklch(0.98 0.008 305);
-  /* Body text: dark, near-achromatic to reduce color cast */
-  --color-base-content: oklch(0.2 0.004 305);
+  --color-base-100: oklch(1.0 0.0 0); /* #ffffff */
+  --color-base-200: oklch(0.9818 0.0057 308.4); /* #faf8fc */
+  --color-base-300: oklch(0.9169 0.0157 306.4); /* #e6e1ec */
+  --color-base-content: oklch(0.2183 0.0201 303.02); /* #1c1822 */
 
-  /* Brand: darkened for strong contrast on light page (use white on-color) */
-  --color-primary: oklch(0.5 0.12 305);
-  --color-primary-content: oklch(0.98 0.004 305);
+  --color-primary: oklch(0.5341 0.1753 297.0); /* #7a4fc4 */
+  --color-primary-content: oklch(1.0 0.0 0); /* #ffffff */
 
-  /* Secondary: split-complementary teal/cyan, same luminance as primary */
-  --color-secondary: oklch(0.5 0.12 195);
-  --color-secondary-content: oklch(0.98 0.004 195);
+  /* Secondary and accent are reserved for illustrations. */
+  --color-secondary: oklch(0.8496 0.1049 159.15); /* #8fe3b5 */
+  --color-secondary-content: oklch(0.1986 0.0164 302.04); /* #17141c */
+  --color-accent: oklch(0.8743 0.1284 90.33); /* #f6d26b */
+  --color-accent-content: oklch(0.1986 0.0164 302.04); /* #17141c */
 
-  /* Accent: playful lime, slightly brighter but still in the 0.5–0.55 band */
-  --color-accent: oklch(0.52 0.12 92);
-  --color-accent-content: oklch(0.98 0.004 92);
+  --color-neutral: oklch(0.935 0.0156 306.4); /* #ece7f2 */
+  --color-neutral-content: oklch(0.2183 0.0201 303.02); /* #1c1822 */
 
-  /* Neutral utility (borders/icons, chips); white on dark neutral */
-  --color-neutral: oklch(0.4 0.01 305);
-  --color-neutral-content: oklch(0.98 0.004 305);
+  --color-info: oklch(0.5324 0.1214 251.48); /* #2f6fb0 */
+  --color-info-content: oklch(1.0 0.0 0); /* #ffffff */
+  --color-success: oklch(0.5154 0.1102 156.8); /* #1f7a4d */
+  --color-success-content: oklch(1.0 0.0 0); /* #ffffff */
+  --color-warning: oklch(0.5242 0.1084 80.64); /* #8a6200 */
+  --color-warning-content: oklch(1.0 0.0 0); /* #ffffff */
+  --color-error: oklch(0.5013 0.1783 28.7); /* #b3261e */
+  --color-error-content: oklch(1.0 0.0 0); /* #ffffff */
 
-  /* Semantics: clustered chroma, L in 0.54–0.58 so white text is robust */
-  --color-info: oklch(0.56 0.16 233);
-  --color-info-content: oklch(0.98 0.004 233);
-
-  --color-success: oklch(0.56 0.16 152);
-  --color-success-content: oklch(0.98 0.004 152);
-
-  --color-warning: oklch(0.58 0.16 85);
-  --color-warning-content: oklch(0.98 0.004 85);
-
-  --color-error: oklch(0.54 0.18 25);
-  --color-error-content: oklch(0.98 0.004 25);
-
-  /* Radii / sizes  */
-  --radius-selector: 1rem;
-  --radius-field: 1rem;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.75rem;
   --radius-box: 1rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;

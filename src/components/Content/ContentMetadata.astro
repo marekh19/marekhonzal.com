@@ -11,7 +11,7 @@ type Props = {
 const { createdAt, updatedAt, readingTime } = Astro.props
 ---
 
-<span class="text-base-content/75 inline-block font-serif">
+<span class="text-base-content/75 inline-block">
   <time datetime={formatDateMachine(createdAt)}>{formatDateHuman(createdAt)}</time>
   {updatedAt && (
     <span>

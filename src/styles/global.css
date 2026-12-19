@@ -42,9 +42,14 @@ html:active-view-transition-type(theme)::view-transition-group(*) {
 @theme {
   /* Font */
   --font-sans:
-    'Open Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: 'Lora', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+    'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-hand: 'Excalifont', cursive;
+
+  /* Layout widths: page content, detail pages, reading column */
+  --container-content: 70rem;
+  --container-detail: 65rem;
+  --container-reading: 42.5rem;
 
   /* Animation */
   --animate-slide-in: slide-in-left 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -341,5 +346,106 @@ html {
   }
   .tag-hue-11 {
     --tag-step: 11;
+  }
+}
+
+/* Type scale from the design principles doc. A `type-` prefix, not `text-`, so
+   tailwind-merge does not mistake these for text colors and drop them. Mobile
+   sizes first; `md` switches to desktop. */
+@utility type-display {
+  font-size: 2.375rem;
+  line-height: 1.08;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+
+  @variant md {
+    font-size: 3.5rem;
+  }
+}
+
+@utility type-page-title {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+
+  @variant md {
+    font-size: 3rem;
+  }
+}
+
+@utility type-article-title {
+  font-size: 2rem;
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+
+  @variant md {
+    font-size: 2.75rem;
+  }
+}
+
+@utility type-section {
+  font-size: 1.625rem;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+
+  @variant md {
+    font-size: 2rem;
+  }
+}
+
+@utility type-article-heading {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+
+  @variant md {
+    font-size: 1.625rem;
+  }
+}
+
+@utility type-item-title {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+@utility type-lede {
+  font-size: 1.125rem;
+  line-height: 1.6;
+
+  @variant md {
+    font-size: 1.25rem;
+  }
+}
+
+@utility type-body {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+
+  @variant md {
+    font-size: 1.125rem;
+  }
+}
+
+@utility type-small {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@utility type-meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@utility type-code {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+
+  @variant md {
+    font-size: 0.875rem;
   }
 }

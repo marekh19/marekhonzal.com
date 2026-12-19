@@ -20,7 +20,7 @@
 /svg/*
   Cache-Control: public, max-age=63072000, immutable
 
-# Fonts are versioned in the filename (lora-v36, open-sans-v43), not
+# Fonts are versioned in the filename (atkinson-hyperlegible-next-v7), not
 # content-hashed. 2 years is fine as long as we never edit a file in place.
 /fonts/*
   Cache-Control: public, max-age=63072000, immutable

@@ -5,7 +5,6 @@ import Giscus from '@/components/Content/Giscus.astro'
 import { tocHeadingId } from '@/components/Content/TableOfContents/constants'
 import TableOfContents from '@/components/Content/TableOfContents/TableOfContents.astro'
 import Prose from '@/components/MDX/Prose.astro'
-import PreloadFonts from '@/components/Meta/PreloadFonts.astro'
 import ScrollProgressBar from '@/components/ui/ScrollProgressBar.astro'
 import { defaultSeo } from '@/config/seo'
 import { cn } from '@/lib/utils/cn'
@@ -28,7 +27,6 @@ const { pageTitle, pageDescription, headings, ogType = 'website' } = Astro.props
   ogType={ogType}
 >
   <Fragment slot="head">
-    <PreloadFonts type="serif" />
     <slot name="head" />
   </Fragment>
 
